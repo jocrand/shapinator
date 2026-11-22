@@ -75,9 +75,11 @@ class Collection:
         """This function writes the shapes in the collection to a text file."""
         if len(self.shapes) > 0:
             print("\nYour report is being generated...\n")
-            curr_date_time = datetime.now()
+            # curr_date_time = datetime.now()
             # curr_date_time = datetime.now().strftime("-%Y.%m.%d-%H%M")      #formats as:    year.month.day-hourmin
-            with open("shapinator_report"+str(curr_date_time)+".txt", 'w') as f:
+            
+            with open("shapinator_report.txt", 'w') as f:
+            # with open("shapinator_report"+str(curr_date_time)+".txt", 'w') as f:
                 for item in self.shapes:
                     f.write(item.__str__())
                     # f.write(item.__str__() + '\n')     #puts each item on its own line in the file

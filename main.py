@@ -35,9 +35,11 @@ def main():
                 c.add_shape(new_rec)
             case 3: # see collection
                 c.display_collection()
-            case 4: # end
+            case 4: #process report
+                su.process_report()
+            case 5: # end
                 play = False
-                c.write_to_file()
+                c.write_to_file()     # the collection gets saved in a file
                 time.sleep(0.2)
                 print("\n\nThanks for playing!\n\n")
                 time.sleep(0.2)
