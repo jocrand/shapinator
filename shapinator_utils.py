@@ -12,3 +12,4 @@ def display_menu():
 def get_user_choice():
     choice = input("Please choose 1, 2, 3, or 4\n")
     return choice
+

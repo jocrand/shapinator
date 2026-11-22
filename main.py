@@ -37,6 +37,7 @@ def main():
                 c.display_collection()
             case 4: # end
                 play = False
+                c.write_to_file()
                 time.sleep(0.2)
                 print("\n\nThanks for playing!\n\n")
                 time.sleep(0.2)

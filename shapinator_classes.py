@@ -1,4 +1,5 @@
 import math   # using math.pi for calculations
+from datetime import datetime   # want to include date and time in output file name
 
 ###########################################################################3
 class Circle:
@@ -68,3 +69,15 @@ class Collection:
                 print(shape)
         else:
             print("\nYour shape collection is empty!\n")
+
+
+    def write_to_file(self):
+        """This function writes the shapes in the collection to a text file."""
+        if len(self.shapes) > 0:
+            print("\nYour report is being generated...\n")
+            curr_date_time = datetime.now()
+            # curr_date_time = datetime.now().strftime("-%Y.%m.%d-%H%M")      #formats as:    year.month.day-hourmin
+            with open("shapinator_report"+str(curr_date_time)+".txt", 'w') as f:
+                for item in self.shapes:
+                    f.write(item.__str__())
+                    # f.write(item.__str__() + '\n')     #puts each item on its own line in the file
