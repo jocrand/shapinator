@@ -8,22 +8,22 @@ def display_menu():
 2. Add a rectangle\n\
 3. See my collection\n\
 4. Process a shapinator report\n\
-5. End program\n")
+5. Calculate areas\n\
+6. End program\n")
 
 def get_user_choice():
-    choice = input("Please choose 1, 2, 3, 4, or 5\n")
+    choice = input("Please choose 1, 2, 3, 4, 5, or 6\n")
     return choice
 
 def process_report():
     fname = input("Enter file name:\n")
-    # try:
-    with open(fname) as f:
-        lines = f.readlines()
-    print("Here are the shapes in this collection report:\n")
-    print(lines)
-    # for line in lines:
-    #     print(line, end='')
+    try:
+        with open(fname) as f:
+            lines = f.readlines()
+        print("Here are the shapes in this collection report:\n")
+        for line in lines:
+            print(line, end='')
         
-    # except FileNotFoundError:
-    #     print("Sorry, I couldn't find that report.")
-    #     print("Try checking the file name.")
+    except FileNotFoundError:
+        print("Sorry, I couldn't find that report.")
+        print("Try checking the file name.")

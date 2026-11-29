@@ -37,7 +37,10 @@ def main():
                 c.display_collection()
             case 4: #process report
                 su.process_report()
-            case 5: # end
+            case 5:
+                for item in c.shapes:
+                    print(item, "Area: ", round(item.calculate_area(),2))
+            case 6: # end
                 play = False
                 c.write_to_file()     # the collection gets saved in a file
                 time.sleep(0.2)

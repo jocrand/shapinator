@@ -8,7 +8,14 @@ class Circle:
     Methods: change_radius(), calculate_circumference(), calculate_area()"""
 
     def __init__(self, radius = 1.0):
-        self.radius = radius
+        # self.radius = radius
+        self.set_radius(radius)
+
+    def set_radius(self, r):
+        if r > 0:
+            self.radius = r
+        else:
+            raise InvalidDimensionException(r)
 
     def change_radius(self, radius):
         self.radius = radius
@@ -76,10 +83,18 @@ class Collection:
         if len(self.shapes) > 0:
             print("\nYour report is being generated...\n")
             # curr_date_time = datetime.now()
-            # curr_date_time = datetime.now().strftime("-%Y.%m.%d-%H%M")      #formats as:    year.month.day-hourmin
+            curr_date_time = datetime.now().strftime("-%Y.%m.%d-%H%M")      #formats as:    year.month.day-hourmin
             
-            with open("shapinator_report.txt", 'w') as f:
-            # with open("shapinator_report"+str(curr_date_time)+".txt", 'w') as f:
+            # with open("shapinator_report.txt", 'w') as f:
+            with open("shapinator_report"+str(curr_date_time)+".txt", 'w') as f:
                 for item in self.shapes:
-                    f.write(item.__str__())
-                    # f.write(item.__str__() + '\n')     #puts each item on its own line in the file
+                    # f.write(item.__str__())
+                    f.write(item.__str__() + '\n')     #puts each item on its own line in the file
+
+#################################################
+class InvalidDimensionException(Exception):
+    def __init__(self, value):
+        self.value = value
+
+    def __str__(self):
+        return f"Invalid dimension {self.value}: radius, width, height must be positive."
