@@ -1,7 +1,7 @@
 import math   # using math.pi for calculations
 from datetime import datetime   # want to include date and time in output file name
 
-###########################################################################3
+###########################################################################
 class Circle:
     """class Circle defines a circle shape
     Atrributes: radius:float
